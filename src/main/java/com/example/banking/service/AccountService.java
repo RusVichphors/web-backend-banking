@@ -1,29 +1,21 @@
 
 package com.example.banking.service;
 
-import org.springframework.stereotype.Service;
-import com.example.banking.entity.Account;
-import com.example.banking.reponsitory.AccountRepository;
+import com.example.banking.dto.AccountRequest;
+import com.example.banking.dto.AccountResponse;
 
 import java.util.List;
 
-@Service
-public class AccountService {
+public interface AccountService {
 
-    private final AccountRepository accountRepository;
+    AccountResponse saveAccount(AccountRequest request);
 
-    // Constructor
-    public AccountService(AccountRepository accountRepository) {
-        this.accountRepository = accountRepository;
-    }
+    List<AccountResponse> getAll();
 
-    // Save Account
-    public Account saveAccount(Account account) {
-        return accountRepository.save(account);
-    }
+    AccountResponse getAccountById(Integer id);
 
-    // Get All Accounts
-    public List<Account> getAll() {
-        return accountRepository.findAll();
-    }
+    AccountResponse updatedAccount(Integer id, AccountRequest request);
+
+    void deletedAccount(Integer id);
+
 }
